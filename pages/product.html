@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop - Liz Group</title>
+    <link rel="icon" type="image/x-icon" href="../assets/images/logo.png" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+      .product-card {
+        transition: all 0.3s;
+      }
+      .product-card:hover {
+        transform: translateY(-8px);
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50">
+     <!-- Banner -->
+  <div class="relative h-[400px] bg-cover bg-center flex items-center justify-center"
+       style="background-image: url('https://i.pinimg.com/1200x/e9/e3/78/e9e3784498db47e274d17ffadfa1188c.jpg');">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/70"></div>
+    
+    <div class="relative z-10 text-center text-white px-6">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Build Your Beauty Routine with Us!</h1>
+      <p class="text-xl max-w-md mx-auto">We'd love to hear from you! 💌</p>
+      <!-- <div class="mt-6 inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-full">
+        <span class="text-2xl">🇰🇷</span>
+        <span class="font-medium">Liz Group • Premium Korean Beauty</span>
+      </div> -->
+      <a href="../index.html" class="inline-block mt-6 bg-white/20 backdrop-blur-md px-6 py-2 rounded-full text-white font-medium hover:bg-white/30 transition">
+        ← Back to Home
+      </a>
+    </div>
+  </div>
+    <div class="max-w-7xl mx-auto px-6 py-8">
+  <h1 class="text-4xl font-bold text-center mb-10">
+    Our Korean Beauty Collection
+  </h1>
+
+  <!-- Categories Horizontal Scroll with Arrows + Drag -->
+  <div class="relative mb-12">
+    
+        <!-- Left Arrow -->
+        <button id="cat-prev" 
+                class="absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg p-3 rounded-full hover:bg-amber-100 transition-all hover:scale-110">
+          <i class="ri-arrow-left-s-line text-2xl"></i>
+        </button>
+
+        <!-- Categories Container -->
+        <div id="categories" 
+            class="flex gap-4 overflow-x-auto pb-6 snap-x snap-mandatory scrollbar-hide scroll-smooth">
+          <!-- Categories will be added by JS -->
+        </div>
+
+        <!-- Right Arrow -->
+        <button id="cat-next" 
+                class="absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-white shadow-lg p-3 rounded-full hover:bg-amber-100 transition-all hover:scale-110">
+          <i class="ri-arrow-right-s-line text-2xl"></i>
+        </button>
+  </div>
+
+  <!-- Products Grid -->
+  <div id="products-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <!-- Products will be added by JS -->
+  </div>
+</div>
+
+    <!-- Product Detail Modal -->
+    <div
+      id="product-modal"
+      class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-2xl w-full mx-4 max-h-[90vh] overflow-auto"
+      >
+        <div class="relative">
+          <button
+            onclick="closeModal()"
+            class="absolute top-4 right-4 text-3xl text-gray-400 hover:text-gray-600"
+          >
+            ✕
+          </button>
+          <div id="modal-content" class="p-8"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add to Cart Popup -->
+    <div
+      id="cart-popup"
+      class="hidden fixed bottom-6 right-6 bg-white rounded-3xl shadow-2xl p-6 w-96 z-50"
+    >
+      <div class="flex gap-4 relative">
+        <img
+          id="popup-image"
+          class="w-20 h-20 object-cover rounded-2xl"
+          alt=""
+        />
+        <button
+          onclick="closeCartPopup()"
+          class="absolute top-4 right-4 text-3xl text-gray-400 hover:text-gray-600"
+        >
+          ✕
+        </button>
+
+        <div class="flex-1">
+          <h4 id="popup-name" class="font-semibold"></h4>
+          <p id="popup-price" class="text-amber-600 font-bold"></p>
+
+          <div class="flex items-center gap-3 mt-4">
+            <button
+              onclick="changeQuantity(-1)"
+              class="w-8 h-8 border rounded-lg"
+            >
+              -
+            </button>
+            <span id="popup-quantity" class="font-medium w-8 text-center"
+              >1</span
+            >
+            <button
+              onclick="changeQuantity(1)"
+              class="w-8 h-8 border rounded-lg"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-between items-center">
+        <p class="font-semibold">
+          Total: <span id="popup-total" class="text-xl text-amber-600"></span>
+        </p>
+        <button
+          onclick="goToCheckout()"
+          class="bg-amber-500 hover:bg-amber-600 text-white px-6 py-3 rounded-2xl"
+        >
+          Checkout
+        </button>
+      </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div
+      id="checkout-modal"
+      class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-3xl max-w-lg w-full mx-4 p-8 relative">
+        <!-- Close Button -->
+        <button
+          onclick="closeCheckoutModal()"
+          class="absolute top-6 right-6 text-gray-400 hover:text-gray-600 text-3xl transition"
+        >
+          ✕
+        </button>
+
+        <h2 class="text-3xl font-bold mb-8 text-center">Checkout</h2>
+
+        <form id="checkout-form" class="space-y-6">
+          <input
+            type="text"
+            id="c-name"
+            placeholder="Full Name"
+            class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-amber-400"
+            required
+          />
+
+          <input
+            type="email"
+            id="c-email"
+            placeholder="Email Address"
+            class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-amber-400"
+            required
+          />
+
+          <input
+            type="tel"
+            id="c-phone"
+            placeholder="Phone Number"
+            class="w-full px-5 py-4 border border-gray-300 rounded-2xl focus:outline-none focus:border-amber-400"
+            required
+          />
+
+          <textarea
+            id="c-address"
+            rows="4"
+            placeholder="Delivery Address"
+            class="w-full px-5 py-4 border border-gray-300 rounded-3xl focus:outline-none focus:border-amber-400"
+            required
+          ></textarea>
+
+          <button
+            type="submit"
+            class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold py-5 rounded-2xl transition text-lg"
+          >
+            Place Order
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div
+      id="thankyou-modal"
+      class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-50"
+    >
+      <div class="bg-white rounded-3xl p-10 max-w-md text-center">
+        <div class="text-6xl mb-6">🎉</div>
+        <h2 class="text-3xl font-bold mb-2">Thank You!</h2>
+        <p class="text-gray-600 mb-8">
+          Your order has been placed successfully.
+        </p>
+        <div
+          id="order-summary"
+          class="bg-gray-50 p-6 rounded-2xl text-left mb-8"
+        ></div>
+        <button
+          onclick="closeAllModals()"
+          class="bg-gray-900 text-white px-10 py-4 rounded-2xl"
+        >
+          Back to Shop
+        </button>
+      </div>
+    </div>
+
+    <script>
+      // Sample Data
+      const categories = [
+        "All",
+        "Skincare",
+        "Hair Care",
+        "Body Care",
+        "Makeup",
+      ];
+
+      const products = [
+        {
+          id: 1,
+          name: "Glow Serum",
+          category: "Skincare",
+          price: 29.99,
+          image:
+            "https://i.pinimg.com/736x/a1/32/08/a132084855f243a875f5a151d3b6e8ef.jpg",
+        },
+        {
+          id: 2,
+          name: "Moisturizing Cream",
+          category: "Skincare",
+          price: 35.99,
+          image:
+            "https://i.pinimg.com/736x/a1/32/08/a132084855f243a875f5a151d3b6e8ef.jpg",
+        },
+        {
+          id: 3,
+          name: "Shampoo Bar",
+          category: "Hair Care",
+          price: 19.99,
+          image:
+            "https://i.pinimg.com/736x/a1/32/08/a132084855f243a875f5a151d3b6e8ef.jpg",
+        },
+        {
+          id: 4,
+          name: "Body Lotion",
+          category: "Body Care",
+          price: 24.99,
+          image:
+            "https://i.pinimg.com/736x/a1/32/08/a132084855f243a875f5a151d3b6e8ef.jpg",
+        },
+        {
+          id: 5,
+          name: "Lip Tint",
+          category: "Makeup",
+          price: 15.99,
+          image:
+            "https://i.pinimg.com/736x/a1/32/08/a132084855f243a875f5a151d3b6e8ef.jpg",
+        },
+      ];
+
+      let cart = [];
+
+      // Render Categories
+      function renderCategories() {
+        const container = document.getElementById("categories");
+        container.innerHTML = categories
+          .map(
+            (cat) => `
+      <button onclick="filterByCategory('${cat}')" 
+              class="category-btn px-6 py-3 bg-white rounded-2xl shadow whitespace-nowrap snap-center font-medium hover:bg-amber-100 transition ${cat === "All" ? "bg-amber-100" : ""}">
+        ${cat}
+      </button>
+    `,
+          )
+          .join("");
+      }
+
+      // Render Products
+      function renderProducts(filteredProducts) {
+        const container = document.getElementById("products-grid");
+        container.innerHTML = filteredProducts
+          .map(
+            (p) => `
+      <div onclick="showProduct(${p.id})" class="product-card bg-white rounded-3xl overflow-hidden cursor-pointer">
+        <img src="${p.image}" class="w-full h-64 object-cover">
+        <div class="p-5">
+          <h3 class="font-semibold">${p.name}</h3>
+          <p class="text-amber-600 font-bold">$${p.price}</p>
+        </div>
+      </div>
+    `,
+          )
+          .join("");
+      }
+
+      // Filter by Category
+      function filterByCategory(category) {
+        const filtered =
+          category === "All"
+            ? products
+            : products.filter((p) => p.category === category);
+        renderProducts(filtered);
+      }
+
+      // Show Product Detail
+      function showProduct(id) {
+        const product = products.find((p) => p.id === id);
+        if (!product) return;
+
+        document.getElementById("modal-content").innerHTML = `
+      <div class="flex flex-col md:flex-row gap-8">
+        <img src="${product.image}" class="w-full md:w-1/2 rounded-2xl" alt="${product.name}">
+        <div class="flex-1">
+          <h2 class="text-3xl font-bold mb-2">${product.name}</h2>
+          <p class="text-4xl font-bold text-amber-600 mb-6">$${product.price}</p>
+          <p class="text-gray-600 mb-8">Premium Korean beauty product from Liz Group.</p>
+          
+          <button onclick="addToCart(${product.id}); closeModal()" 
+                  class="w-full bg-amber-500 hover:bg-amber-600 text-white py-4 rounded-2xl font-semibold text-lg">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    `;
+        document.getElementById("product-modal").classList.remove("hidden");
+      }
+
+      function closeModal() {
+        document.getElementById("product-modal").classList.add("hidden");
+      }
+
+      // Add to Cart
+      function addToCart(id) {
+        const product = products.find((p) => p.id === id);
+        cart.push({ ...product, quantity: 1 });
+        showCartPopup(product);
+      }
+
+      function showCartPopup(product) {
+        document.getElementById("popup-image").src = product.image;
+        document.getElementById("popup-name").textContent = product.name;
+        document.getElementById("popup-price").textContent =
+          `$${product.price}`;
+        updatePopupTotal();
+        document.getElementById("cart-popup").classList.remove("hidden");
+      }
+
+      function changeQuantity(change) {
+        let qty = parseInt(
+          document.getElementById("popup-quantity").textContent,
+        );
+        qty = Math.max(1, qty + change);
+        document.getElementById("popup-quantity").textContent = qty;
+        updatePopupTotal();
+      }
+
+      function updatePopupTotal() {
+        const price = parseFloat(
+          document.getElementById("popup-price").textContent.replace("$", ""),
+        );
+        const qty = parseInt(
+          document.getElementById("popup-quantity").textContent,
+        );
+        document.getElementById("popup-total").textContent =
+          `$${(price * qty).toFixed(2)}`;
+      }
+
+      function goToCheckout() {
+        document.getElementById("cart-popup").classList.add("hidden");
+        document.getElementById("checkout-modal").classList.remove("hidden");
+      }
+
+      // Close Checkout Modal
+      function closeCheckoutModal() {
+        document.getElementById("checkout-modal").classList.add("hidden");
+      }
+
+      // Checkout Form Submit
+      document
+        .getElementById("checkout-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          document.getElementById("checkout-modal").classList.add("hidden");
+
+          const name = document.getElementById("c-name").value || "Customer";
+          document.getElementById("order-summary").innerHTML = `
+      <p><strong>Order ID:</strong> #${Math.floor(100000 + Math.random() * 900000)}</p>
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Total Items:</strong> ${cart.length}</p>
+      <p class="mt-4 font-bold text-green-600">Thank you for shopping with Liz Group!</p>
+    `;
+          document.getElementById("thankyou-modal").classList.remove("hidden");
+          cart = [];
+        });
+
+      function closeAllModals() {
+        document.getElementById("thankyou-modal").classList.add("hidden");
+        location.reload();
+      }
+      function closeCartPopup() {
+        document.getElementById("cart-popup").classList.add("hidden");
+      }
+
+
+
+
+
+
+
+
+
+
+
+     
+  // ... your existing data (categories, products, etc.) ...
+
+  // Render Categories
+  function renderCategories() {
+    const container = document.getElementById("categories");
+    container.innerHTML = categories.map(cat => `
+      <button onclick="filterByCategory('${cat}')" 
+              class="category-btn px-8 py-4 bg-white rounded-2xl shadow whitespace-nowrap font-medium hover:bg-amber-100 transition min-w-[140px]">
+        ${cat}
+      </button>
+    `).join('');
+  }
+
+  // Initialize Category Scroll with Drag + Arrows
+  function initCategoryScroll() {
+    const container = document.getElementById('categories');
+    const prevBtn = document.getElementById('cat-prev');
+    const nextBtn = document.getElementById('cat-next');
+
+    // Arrow Buttons
+    prevBtn.addEventListener('click', () => {
+      container.scrollBy({ left: -280, behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      container.scrollBy({ left: 280, behavior: 'smooth' });
+    });
+
+    // Mouse Drag Support
+    let isDragging = false;
+    let startX;
+    let scrollLeft;
+
+    container.addEventListener('mousedown', (e) => {
+      isDragging = true;
+      startX = e.pageX - container.offsetLeft;
+      scrollLeft = container.scrollLeft;
+      container.style.cursor = 'grabbing';
+    });
+
+    container.addEventListener('mouseleave', () => {
+      isDragging = false;
+      container.style.cursor = 'grab';
+    });
+
+    container.addEventListener('mouseup', () => {
+      isDragging = false;
+      container.style.cursor = 'grab';
+    });
+
+    container.addEventListener('mousemove', (e) => {
+      if (!isDragging) return;
+      e.preventDefault();
+      const x = e.pageX - container.offsetLeft;
+      const walk = (x - startX) * 2.5; // Drag sensitivity
+      container.scrollLeft = scrollLeft - walk;
+    });
+
+    // Optional: Change cursor
+    container.style.cursor = 'grab';
+  }
+
+      // Initialize
+      renderCategories();
+      renderProducts(products);
+      initCategoryScroll(); 
+    </script>
+  </body>
+</html>

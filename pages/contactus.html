@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us - Liz Group</title>
+  <link rel="icon" type="image/x-icon" href="../assets/images/logo.png" />
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="bg-gray-50">
+    
+  <!-- Banner -->
+  <div class="relative h-[400px] bg-cover bg-center flex items-center justify-center"
+       style="background-image: url('https://i.pinimg.com/1200x/e9/e3/78/e9e3784498db47e274d17ffadfa1188c.jpg');">
+    <div class="absolute inset-0 bg-gradient-to-b from-black/60 to-black/70"></div>
+    
+    <div class="relative z-10 text-center text-white px-6">
+      <h1 class="text-5xl md:text-6xl font-bold mb-4">Get In Touch</h1>
+      <p class="text-xl max-w-md mx-auto">We'd love to hear from you! 💌</p>
+      <!-- <div class="mt-6 inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-full">
+        <span class="text-2xl">🇰🇷</span>
+        <span class="font-medium">Liz Group • Premium Korean Beauty</span>
+      </div> -->
+      <a href="../index.html" class="inline-block mt-6 bg-white/20 backdrop-blur-md px-6 py-2 rounded-full text-white font-medium hover:bg-white/30 transition">
+        ← Back to Home
+      </a>
+    </div>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-6 py-16">
+    <div class="grid md:grid-cols-2 gap-12">
+
+      <!-- Contact Form -->
+      <div class="bg-white rounded-3xl shadow-xl p-10">
+        <h2 class="text-3xl font-bold text-gray-900 mb-8">Send us a Message</h2>
+        
+        <form class="space-y-6">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+              <input type="text" class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-amber-400 transition" placeholder="Your name">
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+              <input type="email" class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-amber-400 transition" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Subject</label>
+            <input type="text" class="w-full px-5 py-4 border border-gray-200 rounded-2xl focus:outline-none focus:border-amber-400 transition" placeholder="Product Inquiry, Feedback, etc.">
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Your Message</label>
+            <textarea rows="6" class="w-full px-5 py-4 border border-gray-200 rounded-3xl focus:outline-none focus:border-amber-400 transition resize-none" placeholder="Write your message here..."></textarea>
+          </div>
+
+          <button type="submit"
+                  class="w-full bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold py-5 rounded-2xl transition transform hover:scale-105 text-lg">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+      <!-- Contact Information -->
+      <div class="space-y-10">
+        <div>
+          <h3 class="text-2xl font-semibold mb-6 text-gray-900">Contact Information</h3>
+          
+          <div class="space-y-8">
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl">📍</div>
+              <div>
+                <p class="font-medium">Store Location</p>
+                <p class="text-gray-600">Phnom Penh, Cambodia</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl">📞</div>
+              <div>
+                <p class="font-medium">Phone Number</p>
+                <p class="text-gray-600">012 816 550 | 081 475 384 | 071 943 04394</p>
+              </div>
+            </div>
+
+            <div class="flex gap-4">
+              <div class="w-12 h-12 bg-amber-100 rounded-2xl flex items-center justify-center text-3xl">✉️</div>
+              <div>
+                <p class="font-medium">Email</p>
+                <p class="text-gray-600">info@lizgroup.shop</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Business Hours -->
+        <div class="bg-amber-50 border border-amber-100 rounded-3xl p-8">
+          <h4 class="font-semibold text-lg mb-4">🕒 Business Hours</h4>
+          <div class="space-y-2 text-gray-600">
+            <div class="flex justify-between"><span>Monday - Saturday</span><span>8:00 AM - 8:00 PM</span></div>
+            <div class="flex justify-between"><span>Sunday</span><span>9:00 AM - 6:00 PM</span></div>
+          </div>
+        </div>
+
+        <!-- Trust -->
+        <div class="text-center text-sm text-gray-500">
+          💖 Your feedback helps us improve our Korean beauty products
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
